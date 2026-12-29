@@ -1,8 +1,20 @@
-# 画页 · 一起画原型
+# 画页 Huaye
 
-画页是一款可在浏览器中绘制交互原型的工具。你可以离线编辑画框、图层和页面跳转，也可以通过 MCP 与 Codex 一起改稿。
+画页是一款开源的 **AI 协作式网页原型设计工具**，支持在线使用、离线编辑和 MCP 智能体协作。
 
-**从源码启动**　安装 Node.js 22.14 或更高版本，在项目根目录执行以下命令。
+在浏览器里画出页面、连接按钮和目标画框，点「交互」就能试用原型。接入 Codex 后，还可以选中一个图层，让它帮你改文案、调样式，或补齐下一页。
+
+## 快速开始
+
+- **在线使用**　打开[画页网页版](https://huaye.xmyin.com)，用已有个人账号登录。
+- **离线编辑**　用浏览器直接打开 `huaye.html`。画稿保存在当前浏览器中，离线文件不连接智能体。
+- **与 Codex 协作**　在网页版的「MCP 连接」中下载 [Codex 插件](plugins/huaye-remote/README.md)，在 Codex 中完成授权，再用浏览器打开它返回的画布链接。
+
+画页的编辑器运行在浏览器中，目前没有独立的 Windows、macOS 或 Linux 桌面应用。另有 [Android 平板试用版](android/README.md)，通过 WebView 加载内置编辑器，可从[官网下载 APK](https://huaye.xmyin.com/download/huaye-tablet.apk)。
+
+### 从源码运行
+
+安装 Node.js 22.14 或更高版本，在项目根目录执行以下命令。
 
 ```sh
 npm ci
@@ -10,15 +22,9 @@ npm run build
 npm start
 ```
 
-打开终端输出的本机地址即可使用。只需离线画图时，构建完成后直接打开 `huaye.html`。运行 `npm run build:tablet` 可生成平板离线体验页 `dist/huaye-tablet.html`。
+运行 `npm start` 后，在浏览器中打开终端输出的本机地址。只需离线编辑时，完成 `npm run build` 后即可打开项目根目录的 `huaye.html`，无需启动服务。运行 `npm run build:tablet` 可生成平板离线体验页 `dist/huaye-tablet.html`。
 
-**Android 平板试用版**　[官网下载 APK](https://huaye.xmyin.com/download/huaye-tablet.apk) · [操作与构建说明](android/README.md)。单指平移、双指缩放，左侧切换对话、图层、页面、组件和素材。点输入框下的「本地指令」可连接私有模型。
-
-**在线使用**　打开 [画页](https://huaye.xmyin.com)，用已有个人账号登录。在「MCP 连接」中下载 [Codex 插件](plugins/huaye-remote/README.md)。安装后在 Codex 里连接并允许访问，免填密钥。服务仅供个人账号使用。
-
-**Windows 桌面端**　如果项目在 SSH 主机，请在运行 Codex 桌面端的电脑上安装。解压 `huaye-desktop.zip`，双击 `Install-Huaye.cmd` 并按提示确认安装。重开桌面端，选择「画页 Huaye」完成登录授权。
-
-**先动手试一下**。用桌面浏览器打开 `huaye.html`，直接双击示例中的「加入我的行程」改字，拖动按钮，再点「交互」。也可以点左上角的加号，从空白开始。
+**先动手试一下**　打开「周末旅行指南」，双击「加入我的行程」改字，拖动按钮，再点「交互」。也可以点左上角的加号，从空白开始。
 
 画页默认使用黑色点阵画布，切换浅色或深色外观请点左上角文件名。图层与属性面板可通过左上和右上的图标展开，切换编辑器外观不修改画框内容。多页稿默认聚焦起点，用底部缩放百分比或数字键 0 查看全局。
 
@@ -43,9 +49,11 @@ npm start
 | 备注 | 按 C 点一个位置写意见，Agent 可以同时读到备注和对应图层 ID |
 | 保存 | 自动保存。右上角「导出」可导出可编辑 JSON、PNG 或含 React 源码的 .vetd.zip |
 
-### 离线版与联动版
+### 把离线画稿交给智能体
 
-直接打开 `huaye.html` 可完整画图、连线、预览、导出。离线版只保存在当前浏览器，文件改名、清理浏览器数据或更换设备可能使记录不可见。建议用「导出 → 可编辑画布」保存 JSON。文件过大导致无法本地保存时先导出。离线文件不连接 Agent。要让 Codex 看到这份稿，请在联动版导入它，或直接从联动版开始画。
+直接打开 `huaye.html` 就能画图、连线、预览和导出。文件改名、清理浏览器数据或更换设备后，离线记录可能无法访问。建议用「导出 → 可编辑画布」保存 JSON，文件过大导致无法本地保存时请先导出。
+
+要和 Codex 一起改稿，请在[画页网页版](https://huaye.xmyin.com)导入 JSON，再通过在线插件打开这份画稿。如果智能体连接的是本机 MCP 服务，请在该服务提供的网页中导入。两边的画库相互独立。
 
 ## 在画布中浏览网页、提取组件和对照原图
 
@@ -93,11 +101,13 @@ Firecrawl 是独立的可选 MCP，可用于补充公开页面的品牌样式等
 
 ## 连接 Codex 或 Antigravity
 
-在线插件通过远程 MCP 工作。若单独运行完整本机开发包，需要 [Node.js](https://nodejs.org/) 22.14 或更高版本和 Chrome 或 Chromium。
+Codex 在线插件通过 MCP 连接画页网页版。本机服务使用独立的画库，支持通过 MCP 连接 Antigravity 等客户端。
 
 ### Codex 插件
 
-在解压后的安装目录中执行以下命令，或在源码目录先运行 `npm run pack:plugin` 再执行。登录后新建 Codex 会话，选择「画页 Huaye」试用。
+**Windows 用户**可用 `huaye-desktop.zip` 为 Codex 安装画页插件。即使项目在 SSH 主机上，也请在运行 Codex 的电脑上解压，双击 `Install-Huaye.cmd`，按提示安装后重启 Codex 并授权。这个压缩包只安装插件，画布仍在浏览器里打开。详见[插件安装说明](plugins/huaye-remote/README.md)。
+
+**使用 Codex CLI** 时，在通用插件包 `huaye-codex.zip` 的解压目录中执行以下命令，或在源码目录先运行 `npm run pack:plugin` 再执行。登录后新建 Codex 会话，选择「画页 Huaye」试用。
 
 ```sh
 codex plugin marketplace add "."
@@ -107,9 +117,9 @@ codex mcp login huaye-canvas
 
 开发副本可用 `npm run test:plugin` 从 ZIP 验证隔离安装、升级和远程服务配置。
 
-### 单独运行画页，或连接 Antigravity
+### 启动本地网页服务并连接 Antigravity
 
-Windows 双击「启动画页.cmd」，macOS 可打开「画页.command」。也可从解压后的 huaye 目录执行以下命令。保留解压目录和运行窗口。
+在已构建的项目目录或解压后的 `huaye` 目录中运行以下命令，启动 Node.js 服务并在默认浏览器中打开画页。Windows 的 `启动画页.cmd` 和 macOS 的 `画页.command` 都是这条命令的快捷脚本。使用期间请保持终端窗口打开。
 
 ```sh
 node "start.mjs" --open
@@ -117,7 +127,7 @@ node "start.mjs" --open
 
 [浏览器画布](http://127.0.0.1:41866/) 和 MCP 共用一个本地服务。关闭服务，已保存的画布仍在用户主目录 `.huaye/boards.db` 中。退出后可备份整个目录。下一次使用只要重新启动服务。Agent 客户端存储的插件路径指向安装来源，请勿随意移动文件夹。
 
-在完整安装包的 huaye 目录另开一个终端，按需安装 Antigravity 扩展。
+如需连接 Antigravity，在同一目录另开一个终端，安装扩展。
 
 ```sh
 agy plugin install "./plugins/huaye"
@@ -129,7 +139,7 @@ agy plugin install "./plugins/huaye"
 
 ### 像在同一张画布上合作
 
-联动版会用彩色箭头和名牌标出 Agent 最近操作的图层或画框。打开「周末旅行指南」，在 Codex 里说「请用画页读取 weekend 的 hero 节点，再读取 detail 画框的 plan 节点」，就能看到光标移动。多位 Agent 同时操作时各有名牌，停止操作 12 秒后淡出。光标不会进入设计文件、截图或分享页。
+通过 MCP 协作时，画布会用彩色箭头和名牌标出 Agent 最近操作的图层或画框。打开「周末旅行指南」，在 Codex 里说「请用画页读取 weekend 的 hero 节点，再读取 detail 画框的 plan 节点」，就能看到光标移动。多位 Agent 同时操作时各有名牌，停止操作 12 秒后淡出。光标不会进入设计文件、截图或分享页。
 
 默认显示 MCP 客户端名称，重名时自动编号。共用同一连接的多个 Agent 可以分别在 `canvas_create`、`canvas_read`、`canvas_apply`、`canvas_focus`、`canvas_snapshot` 调用中传入固定的 `agent` 名牌，例如 `"agent": "小蓝 · Codex"`。名牌仅用于辨认操作，不能验证身份或模型。光标跟随有明确位置的工具操作，批量修改显示最后一个目标，读取全稿或概览不会移动光标。
 

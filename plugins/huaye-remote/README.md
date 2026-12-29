@@ -20,15 +20,17 @@ codex mcp login huaye-canvas
 
 在浏览器中核对画页域名并授权，随后新建 Codex 会话。终端在远程主机上时可改用 `codex mcp login huaye-canvas --no-browser`，按终端提示完成授权。回调地址只粘贴回发起登录的终端。保留解压目录供后续升级使用。
 
-### Windows 桌面端
+### 在 Windows 上为 Codex 安装插件
 
-完整解压 `huaye-desktop.zip`，双击 `Install-Huaye.cmd`。如果电脑有 Node.js 22.14 或更高版本，核对位置后输入 `YES`，安装器会把插件复制到个人目录。没有 Node.js 时也可通过已安装的 Codex CLI 添加插件，按提示选择 Y 并保留解压目录。插件运行时只连接公网服务。
+`huaye-desktop.zip` 是供 Codex 使用的 Windows 插件安装包。安装后，画页编辑器仍在浏览器中打开。
 
-完全退出再重新打开桌面端。在「插件」中找到「画页 Huaye」，如仍显示「安装」，点击完成安装。按连接提示在浏览器中登录画页并授权，然后新建对话。也可以在同一台电脑、相同 Codex 配置下运行 `codex mcp login huaye-canvas`。
+在运行 Codex 的电脑上完整解压 `huaye-desktop.zip`，双击 `Install-Huaye.cmd`。如果电脑有 Node.js 22.14 或更高版本，核对位置后输入 `YES`，安装器会把插件复制到个人目录。没有 Node.js 时也可通过已安装的 Codex CLI 添加插件，按提示选择 Y 并保留解压目录。插件运行时只连接公网服务。
+
+完全退出再重新打开 Codex 桌面客户端。在「插件」中找到「画页 Huaye」，如仍显示「安装」，点击完成安装。按连接提示在浏览器中登录画页并授权，然后新建对话。也可以在同一台电脑、相同 Codex 配置下运行 `codex mcp login huaye-canvas`。
 
 ## 从旧版升级
 
-- **旧版通过桌面安装器安装**　使用新版桌面安装器。它会核对原插件的版本和来源，备份个人市场文件，再将画页条目指向新的版本目录。旧版文件和其他插件保留不变。已有自定义个人市场时沿用原市场名称。遇到未知来源或版本冲突时，安装器会停止。
+- **旧版通过 Windows 插件安装器安装**　运行新版插件安装器。它会核对原插件的版本和来源，备份个人市场文件，再将画页条目指向新的版本目录。旧版文件和其他插件保留不变。已有自定义个人市场时沿用原市场名称。遇到未知来源或版本冲突时，安装器会停止。
 - **旧版通过 CLI 安装**　用 `codex plugin marketplace list --json` 查看 `huaye-local` 的位置。如果它是旧版解压目录，先备份该目录，再将新版包内的 `.agents`、`plugins` 和 `README.md` 合并到同一目录，更新其中的市场文件。若它指向源码仓库，请更新该仓库中的插件源和市场文件。重新运行 `codex plugin add huaye@huaye-local` 和 `codex mcp login huaye-canvas`。不要用压缩包覆盖个人主目录的市场文件。
 - **迁移画稿**　需要迁移时，先在原本机版中导出可编辑的画页 JSON，核对内容后在在线画布中导入。请保留本机备份。
 
