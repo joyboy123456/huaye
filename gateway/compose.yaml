@@ -1,0 +1,86 @@
+name: huaye
+x-common: &common
+  image: box-runtime:local
+  pull_policy: never
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "2m", max-file: "2" }
+  pids_limit: 128
+x-health: &health
+  interval: 20s
+  start_interval: 2s
+  start_period: 12s
+  timeout: 5s
+  retries: 3
+services:
+  fetch:
+    <<: *common
+    user: "10001:10001"
+    network_mode: bridge
+    mem_limit: 512m
+    cpus: 1
+    volumes:
+      - /usr/local/bin/node:/usr/local/bin/node:ro
+      - @ROOT@/fetch:/app:ro
+      - @RUN@/fetch:/io:rw
+    command: ["/usr/local/bin/node","/app/fetch.mjs"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","/usr/local/bin/node","-e","require('http').get({socketPath:'/io/fetch.sock',path:'/health'},r=>process.exit(r.statusCode===200?0:1))"]
+  browser:
+    <<: *common
+    image: huaye-chromium:1228
+    init: true
+    network_mode: none
+    user: "10001:10001"
+    mem_limit: 2500m
+    cpus: 3
+    pids_limit: 384
+    shm_size: 768m
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=384m,mode=1777
+    security_opt: ["no-new-privileges:true", "seccomp=@ROOT@/chromium-seccomp.json"]
+    volumes:
+      - @ROOT@/browser:/app:ro
+      - @RUN@/browser:/io:rw
+      - @RUN@/fetch:/outbound:ro
+    command: ["/usr/local/bin/node","/app/scripts/browser-worker.mjs","/io/browser.sock","--fetch-socket=/outbound/fetch.sock"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","/usr/local/bin/node","-e","require('http').get({socketPath:'/io/browser.sock',path:'/health'},r=>process.exit(r.statusCode===200?0:1))"]
+  canvas:
+    <<: *common
+    network_mode: host
+    group_add: ["10001"]
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=128m,mode=1777
+      - /data/portal:ro,size=1m
+    volumes:
+      - /usr/local/bin/node:/usr/local/bin/node:ro
+      - @ROOT@/canvas:/app:ro
+      - @DATA@:/data:rw
+      - @RUN@/browser:/browser:ro
+    command: ["/usr/local/bin/node","/app/start.mjs","--data=/data","--editor-origin=https://huaye.xmyin.com","--port=@CANVAS@","--worker-socket=/browser/browser.sock"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","/usr/local/bin/node","-e","require('http').get('http://127.0.0.1:@CANVAS@/api/list',r=>process.exit(r.statusCode===200?0:1))"]
+  web:
+    <<: *common
+    network_mode: host
+    environment:
+      PORT: "@WEB@"
+      UPSTREAM_PORT: "@CANVAS@"
+    volumes:
+      - /usr/local/bin/node:/usr/local/bin/node:ro
+      - @ROOT@/web:/app:ro
+      - @ROOT@/plugins:/plugins:ro
+      - @OWNER@:/owner.sha256:ro
+      - @DATA@/portal:/portal-data:rw
+    command: ["/usr/local/bin/node","/app/portal.mjs"]
+    healthcheck:
+      <<: *health
+      test: ["CMD","/usr/local/bin/node","-e","require('http').get('http://127.0.0.1:@WEB@/',{headers:{host:'huaye.xmyin.com','x-forwarded-proto':'https'}},r=>process.exit(r.statusCode===200?0:1))"]

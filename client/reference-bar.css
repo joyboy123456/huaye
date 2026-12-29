@@ -1,0 +1,143 @@
+.referenceOverlay,
+.referenceDiff {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.referenceDiff {
+  opacity: 0.68;
+  image-rendering: pixelated;
+}
+.referenceBar {
+  --reference-top: 62px;
+  position: absolute;
+  top: var(--reference-top);
+  left: 14px;
+  width: min(286px, 100% - 28px);
+  max-height: calc(100% - var(--reference-top) - 12px);
+  overflow: auto;
+  z-index: 5;
+  background: var(--glass);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 16px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 10px 12px 12px;
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 961px) {
+  .leftOpen .referenceBar {
+    left: calc(var(--left) + 14px);
+  }
+}
+@media (max-width: 490px) {
+  .referenceBar {
+    --reference-top: 94px;
+    left: 9px;
+  }
+}
+.referenceBar.compact {
+  width: fit-content;
+  border-radius: 22px;
+  padding: 5px 8px;
+}
+.referenceBar button {
+  font-size: 12px;
+  border-radius: 999px;
+  height: 28px;
+}
+.referenceBar button svg {
+  width: 15px;
+  height: 15px;
+}
+.referenceBar .row {
+  gap: 2px;
+}
+.referenceBar .referenceTitle {
+  margin-right: auto;
+  padding: 0 8px 0 2px;
+  gap: 7px;
+  font-size: 13px;
+}
+.referenceTitle img {
+  width: 26px;
+  height: 20px;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.referenceBar .referenceInfo {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -4px;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.referenceInfo bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.referenceModes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--soft);
+}
+.referenceModes button[aria-pressed='true'] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.referenceSlider {
+  display: grid;
+  grid-template-columns: 3em 1fr 3em;
+  align-items: center;
+  gap: 9px;
+}
+.referenceSlider input {
+  accent-color: var(--vetd-selected);
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.referenceSlider output {
+  text-align: right;
+}
+.referenceStats {
+  line-height: 1.7;
+}
+.referenceStats::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #ff4c4c;
+}
+.referenceBar .referenceDownload {
+  background: var(--soft);
+}
+.referenceBar .referenceDownload:hover {
+  background: var(--accent);
+}
+.referenceActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+.referenceActions button.primary {
+  height: 30px;
+  padding-inline: 12px;
+  font-size: 12px;
+}

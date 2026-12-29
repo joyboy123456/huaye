@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "huaye",
+  "version": "0.4.0",
+  "description": "登录画页后与 Codex 在线共绘可编辑原型，提取公开网页组件、还原图层并逐像素验收。",
+  "author": { "name": "Huaye" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "画页 Huaye",
+        "shortDescription": "在线共绘交互原型，把网页还原为可编辑图层",
+        "longDescription": "授权 Codex 连接 huaye.xmyin.com 后，描述界面或提供有权采集的公开网址。Codex 可以创建图层、读取你的选区和批注，并对照网页检查像素差异。画稿和采集资料保存在画页服务端，本机旧稿不会自动上传。",
+        "developerName": "Huaye",
+        "category": "Design",
+        "capabilities": ["Read", "Write"],
+        "brandColor": "#4855ED",
+        "composerIcon": "./assets/huaye.png",
+        "logo": "./assets/huaye.png",
+        "defaultPrompt": [
+          "在画页设计一个可点击的旅行原型，包含首页、详情和收藏页。先给我画布链接。",
+          "将我提供的网页首屏还原为可编辑图层，对比原图并修正差异。",
+          "读取我在画页里选中的控件，只调整样式，保留位置和交互。"
+        ]
+      }
+    }
+  }
+}

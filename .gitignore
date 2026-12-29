@@ -1,0 +1,37 @@
+# 依赖与构建产物
+node_modules/
+/dist/
+/huaye.html
+/start.mjs
+/scripts/reference-runtime.html
+/third-party/DEPENDENCIES.txt
+
+# 旧版 stdio 插件与其配套入口，当前插件由 pack:plugin 打包
+/plugins/huaye/runtime/
+/plugins/huaye/mcp.json
+
+# 本机数据、部署记录和凭据
+.huaye/
+.huaye-web/
+/gateway/OPERATIONS.md
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.jks
+*.keystore
+*.pem
+*.key
+*.p12
+owner.sha256
+test-pass
+画页访问码.txt
+
+# 测试与系统临时文件
+/browser-failure.png
+/reference-desktop/
+*.log
+.DS_Store
+Thumbs.db

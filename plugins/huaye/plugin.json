@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "huaye",
+  "version": "0.3.0",
+  "description": "在本机与 Codex 共绘可编辑原型，按网址提取网页组件、还原图层并逐像素验收。",
+  "author": { "name": "Huaye" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "画页 Huaye",
+        "shortDescription": "共绘交互原型，把网页还原为可编辑图层",
+        "longDescription": "直接描述界面或给出获授权的网址。Codex 在画布上创建图层，读取你的选区和批注，并对照原网页检查像素差异。画稿保存在本机，需要 Node.js 22.14+，网页还原还需 Chrome 或 Chromium。",
+        "developerName": "Huaye",
+        "category": "Design",
+        "capabilities": ["Read", "Write"],
+        "brandColor": "#4855ED",
+        "composerIcon": "./assets/huaye.png",
+        "logo": "./assets/huaye.png",
+        "defaultPrompt": [
+          "在画页设计一个可点击的旅行原型，包含首页、详情和收藏页。先给我画布链接。",
+          "将我提供的网页首屏还原为可编辑图层，对比原图并修正差异。",
+          "读取我在画页里选中的控件，只调整样式，保留位置和交互。"
+        ]
+      }
+    }
+  }
+}

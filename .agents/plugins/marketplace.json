@@ -1,0 +1,12 @@
+{
+  "name": "huaye-local",
+  "interface": { "displayName": "画页 · 在线设计与网页还原" },
+  "plugins": [
+    {
+      "name": "huaye",
+      "source": { "source": "local", "path": "./plugins/huaye-remote" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Design"
+    }
+  ]
+}

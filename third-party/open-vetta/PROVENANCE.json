@@ -1,0 +1,128 @@
+{
+  "repository": "https://github.com/openvetta/open-vetta",
+  "commit": "0e48cfbeff188569d7c1865e78bf19a2cf3b71ff",
+  "root": "packages/plugins/presets/vetta-ui-design/",
+  "license": "Apache-2.0",
+  "modules": {
+    "canvas/DesignCanvas.tsx": {
+      "upstream": "src/canvas/DesignCanvas.tsx",
+      "upstreamSha256": "8e5751f282d4feaadb2b9bdb87db98ff951acf6f9e96338f286854e5678bfef2",
+      "adapted": true
+    },
+    "canvas/FrameRadiusHandles.tsx": {
+      "upstream": "src/canvas/FrameRadiusHandles.tsx",
+      "upstreamSha256": "33c9f689387510a1288215f052c09b1da40ea9f16a95620dc54cd33cfe452d34",
+      "adapted": true
+    },
+    "canvas/FrameView.tsx": {
+      "upstream": "src/canvas/FrameView.tsx",
+      "upstreamSha256": "b9b3f8c3459636f0c40f152f96a2d6218bf7dc8c42a9f42366340a93dbed0c5f",
+      "adapted": true
+    },
+    "canvas/SnapGuides.tsx": {
+      "upstream": "src/canvas/SnapGuides.tsx",
+      "upstreamSha256": "3018101a37bc7cf15acf32b3ee676405c77ef17a19a6a4aae07a4dac5d7b9ca9",
+      "adapted": false
+    },
+    "canvas/arrange.ts": {
+      "upstream": "src/canvas/arrange.ts",
+      "upstreamSha256": "fe5e3c9b81de4a6795ac193b7c09b3cb4dcdb3f4aea15ab210264b470300f540",
+      "adapted": false
+    },
+    "canvas/frame-order.ts": {
+      "upstream": "src/canvas/frame-order.ts",
+      "upstreamSha256": "b8c8107f551918dc283138df2c8eef4c6497aa9733b9373fdd423dbd8fed43ef",
+      "adapted": false
+    },
+    "canvas/snap.ts": {
+      "upstream": "src/canvas/snap.ts",
+      "upstreamSha256": "63c3dc73cf6fa50ac92d33cf9f0363a6b9294fc7abded8f10255249adfc5fe81",
+      "adapted": false
+    },
+    "canvas/use-viewport.ts": {
+      "upstream": "src/canvas/use-viewport.ts",
+      "upstreamSha256": "b0df6f963e602c7152ce203f27e66efa2777dd8dafb76608332c2583677b25c3",
+      "adapted": false
+    },
+    "routes.ts": {
+      "upstream": "engine/src/routes.ts",
+      "upstreamSha256": "b16f98d8bc9092daf2bf9887689365e0b4ffd50dd4040d9b234c3f9c1223ad21",
+      "adapted": false
+    },
+    "vetd/frame-meta.ts": {
+      "upstream": "src/vetd/frame-meta.ts",
+      "upstreamSha256": "28839d63b47699e7d1e8d476c799ffac5e4a7e413b2a7f1d70f9963726d72cea",
+      "adapted": false
+    },
+    "vetd/interaction-mode.ts": {
+      "upstream": "src/vetd/interaction-mode.ts",
+      "upstreamSha256": "d10fc2aaaed4af093e93b62f9bd2ae2b526753467f356fdce6918f8f4c93322d",
+      "adapted": false
+    },
+    "vetd/manifest-types.ts": {
+      "upstream": "src/vetd/manifest-types.ts",
+      "upstreamSha256": "23cad19e598617a4e680e5100fe48aae304614b7eaea5a21f97ac408a659304e",
+      "adapted": false
+    },
+    "vetd/size-presets.ts": {
+      "upstream": "src/vetd/size-presets.ts",
+      "upstreamSha256": "e7268a18807383dd7dc832a01a3df0eae443026cf88a5a16f9a49cb4ad7c7145",
+      "adapted": false
+    },
+    "vetd/status-bar.ts": {
+      "upstream": "src/vetd/status-bar.ts",
+      "upstreamSha256": "6c89a1a6cc830a8e2c1be7570d278b73a677a9090ebfa934d6a01ad552755122",
+      "adapted": false
+    },
+    "canvas/CanvasDotGlow.tsx": {
+      "upstream": "src/canvas/CanvasDotGlow.tsx",
+      "upstreamSha256": "2ed062f2036e93bb1c21898f23676ebca27cd8b407aed94260c82144e905a581",
+      "adapted": false
+    },
+    "canvas/BottomPanel.tsx": {
+      "upstream": "src/canvas/BottomPanel.tsx",
+      "upstreamSha256": "ea080ad0b73432f4aea4ed7a48536d91c0c46d96cd4d514a3573b43c21fce145",
+      "adapted": false
+    },
+    "canvas/responsive.ts": {
+      "upstream": "src/canvas/responsive.ts",
+      "upstreamSha256": "ca539fb162e1852fce96b90ba615b82ddd7d889b0a9777542bd593ba70c0d25a",
+      "adapted": false
+    },
+    "canvas/dock-magnify.ts": {
+      "upstream": "src/canvas/dock-magnify.ts",
+      "upstreamSha256": "1129b199ff78b5b9dd7c49371925ed5f5d1e830fd795011e88a7d7e6092bfcf9",
+      "adapted": false
+    },
+    "canvas/FrameMenu.tsx": {
+      "upstream": "src/canvas/FrameMenu.tsx",
+      "upstreamSha256": "cf634c96fc33882371ca21e2fe9dffbad68a95dcd322c672a4a6e562e5e5dca4",
+      "adapted": true
+    },
+    "canvas/FrameSizeUi.tsx": {
+      "upstream": "src/canvas/FrameSizeUi.tsx",
+      "upstreamSha256": "2c7089d122ae0e630b77e5b0746d37845ef51eb197c7da02601bb932d12fd0f9",
+      "adapted": true
+    },
+    "canvas/NotesVisibilitySwitch.tsx": {
+      "upstream": "src/canvas/NotesVisibilitySwitch.tsx",
+      "upstreamSha256": "7506d9680dbb552a1f7d7ecb3cacc9f8be55593d6657e9e25fa3718793c736f7",
+      "adapted": true
+    },
+    "canvas/ControlBar.tsx": {
+      "upstream": "src/canvas/ControlBar.tsx",
+      "upstreamSha256": "db7f6e46c93b78748b7f745204089ac75e1b6e266ae8e20291a8457642ac4dd8",
+      "adapted": true
+    },
+    "canvas.css": {
+      "upstream": "src/style.css",
+      "upstreamSha256": "2507a8a7dfd88e59361867e1caa40bc747e86c4d47e1e92b04007a0467d052f4",
+      "adapted": true
+    },
+    "canvas/labels.ts": {
+      "upstream": "locales/zh.json",
+      "upstreamSha256": "f449ff6b68125e7e90c4c50564a773b718fc6d9588f9fd0b62a4b753f04738d8",
+      "adapted": true
+    }
+  }
+}

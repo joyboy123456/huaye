@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "huaye-canvas": {
+      "type": "streamable-http",
+      "url": "https://huaye.xmyin.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+/* Derived from Open Vetta (Apache-2.0). Extracted canvas-specific theme and dot rules. */
+@theme inline {
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-border: var(--border);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+}
+
+/* 无限画布：纹理是一层很淡的点阵（每 10px 一个点，不随画布缩放）。
+   底色不能取宿主背景色（--background）：画布外面就是它，两者一样就分不出画布的边界，
+   白底的设计稿在浅色主题里也没有衬托。取 --secondary，明暗两套都比背景深/亮约 20 级，
+   又不会抢设计稿的颜色。要换底色只改 --vetd-canvas 这一处。
+   light-dark() 只是宿主变量缺失时的兜底——宿主在 [data-mode] 上写了 color-scheme，
+   该属性可继承，能穿过插件的 @scope 边界（祖先选择器和 dark: 变体都穿不过来）。 */
+.vetd-canvas-bg {
+	/* 选中态固定用 Figma 蓝，刻意不跟随宿主主题色：主题色可能与设计稿本身的配色
+	   撞车，而「哪个 frame 被选中」必须在任何主题、任何设计稿上都一眼可辨。 */
+	--vetd-selected: #0d99ff;
+	--vetd-dot-pitch: 10px;
+	--vetd-grid-dot: color-mix(in oklab, var(--foreground, #000) 9%, transparent);
+	--vetd-canvas: var(--secondary, light-dark(#ebebeb, #262628));
+	background-color: var(--vetd-canvas);
+	background-image: radial-gradient(circle at center, var(--vetd-grid-dot) 0.6px, transparent 1px);
+	background-size: var(--vetd-dot-pitch) var(--vetd-dot-pitch);
+}
+
+/* 指针附近的光晕（CanvasDotGlow）：320×320 静态遮罩层 + 纯 GPU translate3d 位移，
+   避免全视口动态 radial-gradient mask 每帧触发全屏重绘。
+   位置只靠两个 CSS 变量，支持 CSS round() 时按点距对齐底层网格。 */
+.vetd-dot-glow {
+	--vetd-glow-x: -999px;
+	--vetd-glow-y: -999px;
+	--vetd-glow-on: 0;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 320px;
+	height: 320px;
+	pointer-events: none;
+	contain: strict;
+	will-change: transform, opacity;
+	background-image: radial-gradient(
+		circle at center,
+		color-mix(in oklab, var(--foreground, #000) 60%, transparent) 0.6px,
+		transparent 1px
+	);
+	background-size: var(--vetd-dot-pitch) var(--vetd-dot-pitch);
+	-webkit-mask-image: radial-gradient(circle 150px at center, #000, transparent);
+	mask-image: radial-gradient(circle 150px at center, #000, transparent);
+	transform: translate3d(calc(var(--vetd-glow-x, -999px) - 160px), calc(var(--vetd-glow-y, -999px) - 160px), 0);
+	transform: translate3d(
+		round(nearest, calc(var(--vetd-glow-x, -999px) - 160px), var(--vetd-dot-pitch, 10px)),
+		round(nearest, calc(var(--vetd-glow-y, -999px) - 160px), var(--vetd-dot-pitch, 10px)),
+		0
+	);
+	opacity: var(--vetd-glow-on);
+	transition: opacity 200ms ease-out;
+}
+
+/* 缩放/平移/拖拽/框选期间收起：减少合成与重绘开销。 */
+.vetd-interacting .vetd-dot-glow,
+.vetd-dragging .vetd-dot-glow {
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vetd-dot-glow {
+		transition: none;
+	}
+}
+
+/* 框选选框的填充（描边直接用工具类取 --vetd-selected） */
+.vetd-marquee-fill {
+	background: color-mix(in oklab, var(--vetd-selected) 12%, transparent);
+}
+
