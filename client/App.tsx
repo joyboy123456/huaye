@@ -111,6 +111,7 @@ function remap(nodes: NodeData[], dx: number, dy: number) {
   })
 }
 export function App({ first }: { first: Saved }) {
+  const mac = document.documentElement.hasAttribute('data-huaye-mac')
   const [toast, say] = useState(''),
     clock = useRef(0)
   const notify = useCallback((msg: string) => {
@@ -445,6 +446,33 @@ export function App({ first }: { first: Saved }) {
     rename('')
     show('new')
   }
+  useEffect(() => {
+    if (!mac) return
+    const command = (event: Event) => {
+      if (modal || typing || preview) return
+      const action = (event as CustomEvent).detail
+      if (disable && (action === 'new' || action === 'open')) {
+        notify('当前稿还没保存，请先重试或另存副本')
+        return
+      }
+      switch (action) {
+        case 'new':
+          createDoc()
+          break
+        case 'open':
+          openFile.current?.click()
+          break
+        case 'export':
+          output('json')
+          break
+        case 'library':
+          void library()
+          break
+      }
+    }
+    window.addEventListener('huaye-menu', command)
+    return () => window.removeEventListener('huaye-menu', command)
+  })
   async function openShare() {
     if (!online) {
       show('share')
@@ -817,7 +845,7 @@ export function App({ first }: { first: Saved }) {
         status={
           <span
             className={'status ' + (book.problem ? 'error' : '')}
-            title={online ? '连接本机设计服务' : '离线文件存储在当前浏览器'}
+            title={online ? '连接本机设计服务' : mac ? '保存在这台 Mac 上' : '离线文件存储在当前浏览器'}
           >
             {book.problem ? <CloudOff /> : <CloudCheck />}
             {book.problem
@@ -1238,8 +1266,9 @@ export function App({ first }: { first: Saved }) {
           ) : (
             <>
               <p>
-                你正在使用离线画布。可以自由绘制、修改、连线和预览。要与 Codex
-                实时协作，请打开安装包中的本地服务，然后导入这里导出的画布。
+                {mac
+                  ? '要与 Codex 协作，请导出可编辑画布，切换到窗口右上角的「云端」，登录后导入画布并连接 MCP。'
+                  : '你正在使用离线画布。可以自由绘制、修改、连线和预览。要与 Codex 实时协作，请打开安装包中的本地服务，然后导入这里导出的画布。'}
               </p>
               <button className="primary" onClick={() => output('json')}>
                 保存可编辑画布

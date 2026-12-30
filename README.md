@@ -10,7 +10,16 @@
 - **离线编辑**　用浏览器直接打开 `huaye.html`。画稿保存在当前浏览器中，离线文件不连接智能体。
 - **与 Codex 协作**　在网页版的「MCP 连接」中下载 [Codex 插件](plugins/huaye-remote/README.md)，在 Codex 中完成授权，再用浏览器打开它返回的画布链接。
 
-画页的编辑器运行在浏览器中，目前没有独立的 Windows、macOS 或 Linux 桌面应用。另有 [Android 平板试用版](android/README.md)，通过 WebView 加载内置编辑器，可从[官网下载 APK](https://huaye.xmyin.com/download/huaye-tablet.apk)。
+Mac 用户可使用[画页 macOS 客户端](#macos-客户端)。另有 [Android 平板试用版](android/README.md)，通过 WebView 加载内置编辑器，可从[官网下载 APK](https://huaye.xmyin.com/download/huaye-tablet.apk)。
+
+### macOS 客户端
+
+支持 macOS 13 及以上的 Apple 芯片和 Intel Mac。打开 DMG，将「画页」拖入「应用程序」后启动。客户端使用 Swift 和系统 WebKit，内置编辑器，运行时无需安装 Node.js。
+
+- **本机**　无需登录即可离线编辑，画稿自动保存在客户端的 WebKit 本地存储中。用 ⌘N 新建、⌘L 打开画库、⌘O 导入文件、⌘E 导出可编辑的 JSON。存储空间有限，遇到「未保存」提示时，请在退出前导出画稿。
+- **云端**　点标题栏右侧「云端」，登录工作台后可使用在线画库和 MCP。切换时保留两个工作区的页面。本机和云端画库相互独立，跨工作区请导出后再导入。
+
+从源码打包需要 Mac、Xcode 16 或更高版本和 Node.js 22.14+。在仓库根目录执行 `npm ci` 和 `npm run build:mac`，通用安装镜像会生成在 `dist/` 下。开发构建使用临时签名，未经 Apple 公证。首次打开若被拦截，确认来源可信后可在「系统设置 → 隐私与安全性」中选择「仍要打开」。
 
 ### 从源码运行
 

@@ -10,6 +10,7 @@
   "scripts": {
     "build:tablet": "node scripts/tablet.mjs",
     "build:android": "node scripts/android.mjs",
+    "build:mac": "node scripts/macos.mjs",
     "test:tablet": "node scripts/tablet.mjs && node tests/tablet-browser.mjs",
     "build": "node scripts/build.mjs",
     "pack:plugin": "node scripts/build.mjs --plugin",
